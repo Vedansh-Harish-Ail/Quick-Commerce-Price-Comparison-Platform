@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Quick-Commerce Price Comparison API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "REST API collection for comparing grocery prices across Blinkit and Zepto."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List Platforms",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/platforms"
+      }
+    },
+    {
+      "name": "List & Compare All Products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?sort=price_asc"
+      }
+    },
+    {
+      "name": "Search & Filter Products",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?q=Amul&platform=zepto&available_only=true&sort=price_asc"
+      }
+    },
+    {
+      "name": "Get Product Detail",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/1"
+      }
+    },
+    {
+      "name": "Get Product Price History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products/1/history"
+      }
+    },
+    {
+      "name": "Refresh Mock Providers",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/providers/refresh"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "platform": "blinkit",
+  "is_mock_data": true,
+  "pagination": {
+    "page": 1,
+    "per_page": 10,
+    "total_pages": 1
+  },
+  "items": [
+    {
+      "product_slug": "amul-milk-500ml",
+      "title": "Amul Taaza Toned Milk",
+      "pack_size": "500ml",
+      "price": 34.00,
+      "mrp": 35.00,
+      "in_stock": true
+    },
+    {
+      "product_slug": "tata-salt-1kg",
+      "title": "Tata Salt Vacuum Evaporated Iodised",
+      "pack_size": "1kg",
+      "price": 28.00,
+      "mrp": 30.00,
+      "in_stock": true
+    },
+    {
+      "product_slug": "aashirvaad-atta-5kg",
+      "title": "Aashirvaad Shudh Chakki Atta",
+      "pack_size": "5kg",
+      "price": 265.00,
+      "mrp": 295.00,
+      "in_stock": true
+    },
+    {
+      "product_slug": "fortune-oil-1l",
+      "title": "Fortune Sunlite Refined Sunflower Oil",
+      "pack_size": "1L",
+      "price": 145.00,
+      "mrp": 165.00,
+      "in_stock": true
+    },
+    {
+      "product_slug": "maggi-70g",
+      "title": "Maggi 2-Minute Masala Instant Noodles",
+      "pack_size": "70g",
+      "price": 14.00,
+      "mrp": 15.00,
+      "in_stock": true
+    }
+  ]
+}

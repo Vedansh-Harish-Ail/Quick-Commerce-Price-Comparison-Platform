@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="24" fill="#FEF9C3"/>
+  <rect x="44" y="46" width="112" height="108" rx="16" fill="#FACC15" stroke="#DC2626" stroke-width="5"/>
+  <rect x="58" y="68" width="84" height="40" rx="8" fill="#DC2626"/>
+  <text x="100" y="94" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">MAGGI</text>
+  <text x="100" y="134" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#7F1D1D">MASALA 70g</text>
+</svg>
