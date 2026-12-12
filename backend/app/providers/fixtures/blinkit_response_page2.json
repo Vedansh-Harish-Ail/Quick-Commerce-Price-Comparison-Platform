@@ -1,0 +1,27 @@
+{
+  "platform": "blinkit",
+  "is_mock_data": true,
+  "pagination": {
+    "page": 2,
+    "per_page": 3,
+    "total_pages": 2
+  },
+  "items": [
+    {
+      "product_slug": "fortune-oil-1l",
+      "title": "Fortune Sunlite Refined Sunflower Oil",
+      "pack_size": "1L",
+      "price": 145.00,
+      "mrp": 165.00,
+      "in_stock": true
+    },
+    {
+      "product_slug": "maggi-70g",
+      "title": "Maggi 2-Minute Masala Instant Noodles",
+      "pack_size": "70g",
+      "price": 14.00,
+      "mrp": 15.00,
+      "in_stock": true
+    }
+  ]
+}
