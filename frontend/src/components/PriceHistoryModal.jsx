@@ -64,6 +64,12 @@ function PriceTrendChart({ history }) {
       });
     }
 
+    const availablePrices = sorted
+      .filter((d) => d.is_available)
+      .map((d) => Number(d.price));
+    const minPrice =
+      availablePrices.length > 0 ? Math.min(...availablePrices) : rawMin;
+
     const midY = Math.round((minY + maxY) / 2);
     const yTicks = [
       { value: maxY, y: getY(maxY) },
@@ -79,7 +85,7 @@ function PriceTrendChart({ history }) {
       }),
     }));
 
-    return { width, height, leftPad, rightPad, series, yTicks, xTicks };
+    return { width, height, leftPad, rightPad, series, yTicks, xTicks, minPrice };
   }, [history]);
 
   if (!chartData) return null;
@@ -165,19 +171,44 @@ function PriceTrendChart({ history }) {
                   points={polylinePoints}
                 />
               )}
-              {points.map((p, idx) => (
-                <circle
-                  key={idx}
-                  cx={p.x}
-                  cy={p.y}
-                  r="4"
-                  fill="#FFFFFF"
-                  stroke={stroke}
-                  strokeWidth="2.5"
-                >
-                  <title>{`${p.platformName}: ₹${p.price} (${p.fullDate})`}</title>
-                </circle>
-              ))}
+              {points.map((p, idx) => {
+                const isMin = p.price === chartData.minPrice;
+                return (
+                  <g key={idx}>
+                    {isMin && (
+                      <circle
+                        cx={p.x}
+                        cy={p.y}
+                        r="8"
+                        fill="#10B981"
+                        fillOpacity="0.2"
+                      />
+                    )}
+                    <circle
+                      cx={p.x}
+                      cy={p.y}
+                      r={isMin ? "5" : "4"}
+                      fill={isMin ? "#059669" : "#FFFFFF"}
+                      stroke={isMin ? "#059669" : stroke}
+                      strokeWidth="2.5"
+                    >
+                      <title>{`${p.platformName}: ₹${p.price}${isMin ? " (Lowest)" : ""} (${p.fullDate})`}</title>
+                    </circle>
+                    {isMin && (
+                      <text
+                        x={p.x}
+                        y={p.y - 10}
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="700"
+                        fill="#047857"
+                      >
+                        Min ₹{p.price}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
             </g>
           );
         })}
@@ -213,6 +244,13 @@ export default function PriceHistoryModal({ product, onClose }) {
       cancelled = true;
     };
   }, [product]);
+
+  const minHistoryPrice = useMemo(() => {
+    if (!history || history.length === 0) return null;
+    const available = history.filter((r) => r.is_available).map((r) => Number(r.price));
+    const pool = available.length > 0 ? available : history.map((r) => Number(r.price));
+    return Math.min(...pool);
+  }, [history]);
 
   if (!product) return null;
 
@@ -262,26 +300,42 @@ export default function PriceHistoryModal({ product, onClose }) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {history.map((row, idx) => (
-                    <tr key={`${row.platform_slug}-${row.recorded_at}-${idx}`}>
-                      <td className="py-2.5 font-medium text-slate-900">{row.platform_name}</td>
-                      <td className="py-2.5 font-semibold text-slate-900">₹{row.price}</td>
-                      <td className="py-2.5">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-xs ${
-                            row.is_available
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-rose-50 text-rose-700"
-                          }`}
-                        >
-                          {row.is_available ? "In Stock" : "Out of Stock"}
-                        </span>
-                      </td>
-                      <td className="py-2.5 text-xs text-slate-500">
-                        {new Date(row.recorded_at).toLocaleString()}
-                      </td>
-                    </tr>
-                  ))}
+                  {history.map((row, idx) => {
+                    const isLowest =
+                      row.is_available && Number(row.price) === minHistoryPrice;
+                    return (
+                      <tr
+                        key={`${row.platform_slug}-${row.recorded_at}-${idx}`}
+                        className={isLowest ? "bg-emerald-50/70" : ""}
+                      >
+                        <td className="py-2.5 font-medium text-slate-900">{row.platform_name}</td>
+                        <td className="py-2.5 font-semibold text-slate-900">
+                          <span className="inline-flex items-center gap-1.5">
+                            ₹{row.price}
+                            {isLowest && (
+                              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                                Lowest
+                              </span>
+                            )}
+                          </span>
+                        </td>
+                        <td className="py-2.5">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-xs ${
+                              row.is_available
+                                ? "bg-emerald-50 text-emerald-700"
+                                : "bg-rose-50 text-rose-700"
+                            }`}
+                          >
+                            {row.is_available ? "In Stock" : "Out of Stock"}
+                          </span>
+                        </td>
+                        <td className="py-2.5 text-xs text-slate-500">
+                          {new Date(row.recorded_at).toLocaleString()}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </>
